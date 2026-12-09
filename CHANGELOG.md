@@ -2,6 +2,18 @@
 
 All notable changes to the project will be documented in this file. This project adheres to [Semantic Versioning](http://semver.org).
 
+## [1.1.0](https://github.com/launchdarkly/go-semver/compare/v1.0.4...v1.1.0) (2026-12-09)
+
+
+### Features
+
+* Add New and NewWithPrerelease constructors for Version ([#36](https://github.com/launchdarkly/go-semver/issues/36)) ([6123f60](https://github.com/launchdarkly/go-semver/commit/6123f606e7955a720733909df415dcd083cdbc34))
+
+
+### Bug Fixes
+
+* **deps:** bump supported Go versions to 1.27 and 1.26 ([#30](https://github.com/launchdarkly/go-semver/issues/30)) ([ca955be](https://github.com/launchdarkly/go-semver/commit/ca955bee0ce6fe3bc08940804a4095dc738d6729))
+
 ## [1.0.4](https://github.com/launchdarkly/go-semver/compare/v1.0.3...v1.0.4) (2026-04-09)
 
 
