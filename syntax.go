@@ -1,5 +1,7 @@
 package semver
 
+import "math"
+
 func dotTerminator(ch rune) bool {
 	return ch == '.'
 }
@@ -40,9 +42,40 @@ func parsePositiveNumericString(s string) (int, bool) {
 		if ch == '0' && i == 0 && max > 1 {
 			return 0, false // leading zeroes aren't allowed
 		}
-		n = n*10 + (int(ch) - int('0'))
+		d := int(ch) - int('0')
+		if n > (math.MaxInt-d)/10 {
+			return 0, false // the number does not fit in an int
+		}
+		n = n*10 + d
 	}
 	return n, true
+}
+
+// Compares two strings that each pass isNumericIdentifier, by their numeric value, for any length.
+// Leading zeroes are not allowed, so a longer string is a larger number.
+func compareNumericIdentifiers(s1, s2 string) int {
+	if len(s1) != len(s2) {
+		if len(s1) < len(s2) {
+			return -1
+		}
+		return 1
+	}
+	if s1 < s2 {
+		return -1
+	}
+	if s1 > s2 {
+		return 1
+	}
+	return 0
+}
+
+// Returns true if the string is a valid numeric prerelease identifier: "0", or ASCII digits with
+// no leading zero.
+func isNumericIdentifier(s string) bool {
+	if len(s) == 0 || (s[0] == '0' && len(s) > 1) {
+		return false
+	}
+	return everyChar(s, isDigit)
 }
 
 func everyChar(s string, validatorFn func(rune) bool) bool {

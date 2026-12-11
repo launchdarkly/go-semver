@@ -2,6 +2,8 @@ package semver
 
 import (
 	"fmt"
+	"math"
+	"strings"
 	"testing"
 
 	"github.com/stretchr/testify/assert"
@@ -179,7 +181,15 @@ func parsingTestsForAnyMode(t *testing.T, parseFn func(string) (Version, error))
 		t.Run("non-ASCII character after patch", parsingShouldFail(parseFn, "2.3.4🔥"))
 		t.Run("non-ASCII character in prerelease", parsingShouldFail(parseFn, "2.3.4-beta🔥no"))
 		t.Run("non-ASCII character in build", parsingShouldFail(parseFn, "2.3.4+build🔥no"))
+		t.Run("major too large for an int", parsingShouldFail(parseFn, "9223372036854775808.3.4"))
+		t.Run("minor too large for an int", parsingShouldFail(parseFn, "2.9223372036854775808.4"))
+		t.Run("patch too large for an int", parsingShouldFail(parseFn, "2.3.9223372036854775808"))
+		t.Run("major that wraps to 1 in 64 bits", parsingShouldFail(parseFn, "18446744073709551617.3.4"))
+		t.Run("5000-digit major", parsingShouldFail(parseFn, "1"+strings.Repeat("0", 4999)+".3.4"))
 	})
+
+	t.Run("largest int is valid", parsingShouldSucceed(parseFn,
+		fmt.Sprintf("%d.3.4", math.MaxInt), math.MaxInt, 3, 4, "", ""))
 }
 
 func TestParseAsUnknownMode(t *testing.T) {

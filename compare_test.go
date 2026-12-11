@@ -44,6 +44,13 @@ var compareTests = []compareTest{
 	{Version{1, 0, 0, "rc.1", ""}, Version{1, 0, 0, "", ""}, -1},
 
 	{Version{1, 0, 0, "", "1.2.3"}, Version{1, 0, 0, "", ""}, 0},
+
+	// numeric prerelease identifiers that do not fit in an int are still compared numerically
+	{Version{1, 0, 0, "99999999999999999999", ""}, Version{1, 0, 0, "100000000000000000000", ""}, -1},
+	{Version{1, 0, 0, "100000000000000000000", ""}, Version{1, 0, 0, "99999999999999999999", ""}, 1},
+	{Version{1, 0, 0, "18446744073709551617", ""}, Version{1, 0, 0, "1", ""}, 1},
+	{Version{1, 0, 0, "18446744073709551617", ""}, Version{1, 0, 0, "18446744073709551617", ""}, 0},
+	{Version{1, 0, 0, "18446744073709551617", ""}, Version{1, 0, 0, "alpha", ""}, -1},
 }
 
 func TestSemanticVersionCompare(t *testing.T) {
